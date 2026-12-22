@@ -1,0 +1,543 @@
+.store-hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.store-hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    animation: store-hero-zoom 14s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes store-hero-zoom {
+    from {
+        scale: 1.12;
+    }
+    to {
+        scale: 1;
+    }
+}
+
+/* Video hero: fills the banner the same way the image variant does. */
+.store-hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Multi-image slider: slides are stacked and cross-faded by toggling .is-active. */
+.store-hero-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s ease;
+}
+
+.store-hero-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+}
+
+.store-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.35) 100%);
+    pointer-events: none;
+}
+
+.store-hero-copy {
+    max-width: 720px;
+    color: #fff;
+}
+
+.store-hero-heading {
+    margin: 0 0 12px;
+    font-size: clamp(1.75rem, 4vw, 3.25rem);
+    font-weight: 600;
+    line-height: 1.2;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+}
+
+.store-hero-subheading {
+    margin: 0;
+    font-size: clamp(0.95rem, 1.4vw, 1.25rem);
+    line-height: 1.5;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.store-hero-dots {
+    position: absolute;
+    left: 50%;
+    bottom: 24px;
+    z-index: 3;
+    display: flex;
+    gap: 10px;
+    transform: translateX(-50%);
+}
+
+.store-hero-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.35);
+    padding: 0;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.store-hero-dot.is-active {
+    background: #fff;
+    transform: scale(1.2);
+}
+
+@media (max-width: 600px) {
+    .store-hero-overlay {
+        padding: 16px;
+    }
+
+    .store-hero-dots {
+        bottom: 14px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .store-hero {
+        height: auto;
+        aspect-ratio: 16 / 10;
+    }
+}
+
+@media (max-width: 600px) {
+    .store-hero {
+        aspect-ratio: 4 / 3;
+    }
+}
+
+/* Short, wide viewports (landscape laptops/tablets): avoid an over-tall crop. */
+@media (min-width: 1101px) and (max-height: 620px) {
+    .store-hero {
+        height: auto;
+        min-height: 560px;
+        aspect-ratio: 16 / 9;
+    }
+}.store-hero-slide:not(.is-active) .store-hero-img {
+    animation: none;
+}
+
+/* ---------- Hero arrows / footer (fallback + CMS sliders) ---------- */
+
+.store-hero-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 4;
+    width: 52px;
+    height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.18);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    translate: 0 -50%;
+    opacity: 0;
+    transition:
+        opacity 0.35s ease,
+        background 0.25s ease,
+        color 0.25s ease,
+        scale 0.25s ease;
+}
+
+.store-hero-arrow.is-prev {
+    inset-inline-start: 28px;
+}
+
+.store-hero-arrow.is-next {
+    inset-inline-end: 28px;
+}
+
+html[dir="rtl"] .store-hero-arrow svg {
+    transform: scaleX(-1);
+}
+
+.store-hero:hover .store-hero-arrow,
+.store-hero-arrow:focus-visible {
+    opacity: 1;
+}
+
+.store-hero .store-hero-arrow:hover {
+    background: #fff;
+    color: #000;
+    scale: 1.08;
+}
+
+.store-hero.is-fallback .store-hero-arrow {
+    border-color: rgba(0, 0, 0, 0.08);
+    background: rgba(255, 255, 255, 0.7);
+    color: #000;
+}
+
+.store-hero-footer {
+    position: absolute;
+    left: 50%;
+    bottom: 28px;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    translate: -50% 0;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.28);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: #fff;
+}
+
+.store-hero-footer .store-hero-dots {
+    position: static;
+    transform: none;
+}
+
+.store-hero-counter {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    opacity: 0.85;
+    font-variant-numeric: tabular-nums;
+}
+
+.store-hero-counter strong {
+    display: inline-block;
+    font-weight: 700;
+    animation: store-fade-up 0.5s ease both;
+}
+
+.store-hero-dots.is-progress .store-hero-dot {
+    position: relative;
+    overflow: hidden;
+    transition:
+        width 0.45s cubic-bezier(0.22, 0.61, 0.36, 1),
+        background 0.25s ease;
+}
+
+.store-hero-dots.is-progress .store-hero-dot.is-active {
+    width: 44px;
+    border-radius: 10px;
+    transform: none;
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.store-hero-dot-fill {
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    transform-origin: left center;
+    animation: store-hero-progress var(--hero-interval, 6500ms) linear both;
+}
+
+html[dir="rtl"] .store-hero-dot-fill {
+    transform-origin: right center;
+}
+
+.store-hero.is-paused .store-hero-dot-fill {
+    animation-play-state: paused;
+}
+
+@keyframes store-hero-progress {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+/* ---------- Designed (copy + product) slides ---------- */
+
+.store-hero-designed {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 32px;
+    padding: 40px max(120px, calc((100% - 1440px) / 2 + 120px)) 90px;
+}
+
+.store-hero-designed-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    max-width: 560px;
+    color: var(--store-ink);
+}
+
+.store-hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--store-gold);
+}
+
+.store-hero-eyebrow::before {
+    content: "";
+    width: 36px;
+    height: 1px;
+    background: currentColor;
+}
+
+.store-hero-title {
+    margin: 0;
+    font-family: var(--font-brand-serif), "Cormorant Garamond", serif;
+    font-size: clamp(2.4rem, 5vw, 4.6rem);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+}
+
+.store-hero-text {
+    margin: 0;
+    max-width: 460px;
+    font-size: clamp(0.95rem, 1.2vw, 1.12rem);
+    line-height: 1.6;
+    color: #4a4642;
+}
+
+.store-hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.store-hero-ctas > * {
+    padding: 15px 28px;
+    border-radius: 999px;
+}
+
+.store-hero-ctas .store-outline-btn {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.store-hero-cta-arrow {
+    transition: translate 0.3s ease;
+}
+
+.store-hero-ctas a:hover .store-hero-cta-arrow {
+    translate: 4px 0;
+}
+
+html[dir="rtl"] .store-hero-cta-arrow {
+    transform: scaleX(-1);
+}
+
+.store-hero-designed-media {
+    position: relative;
+    height: 100%;
+    max-height: 640px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: store-bob 6s ease-in-out infinite;
+}
+
+.store-hero-product {
+    position: relative;
+    z-index: 2;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 30px 40px rgba(60, 40, 10, 0.28));
+}
+
+.store-hero-glow {
+    position: absolute;
+    width: min(520px, 90%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 244, 220, 0.95) 0%, rgba(214, 180, 120, 0.35) 45%, transparent 70%);
+    animation: store-hero-glow 5s ease-in-out infinite;
+}
+
+.store-hero-ring {
+    position: absolute;
+    width: min(460px, 80%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px dashed rgba(163, 134, 84, 0.55);
+    animation: store-hero-spin 40s linear infinite;
+}
+
+@keyframes store-hero-glow {
+    0%,
+    100% {
+        scale: 0.92;
+        opacity: 0.85;
+    }
+    50% {
+        scale: 1.06;
+        opacity: 1;
+    }
+}
+
+@keyframes store-hero-spin {
+    to {
+        rotate: 360deg;
+    }
+}
+
+.store-hero-slide .store-hero-anim {
+    opacity: 0;
+}
+
+.store-hero-slide.is-active .store-hero-anim {
+    animation: store-hero-rise 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    animation-delay: calc(var(--d, 0) * 120ms + 300ms);
+}
+
+.store-hero-slide .store-hero-product {
+    opacity: 0;
+}
+
+.store-hero-slide.is-active .store-hero-product {
+    animation: store-hero-product-in 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) 0.2s both;
+}
+
+@keyframes store-hero-rise {
+    from {
+        opacity: 0;
+        translate: 0 30px;
+    }
+    to {
+        opacity: 1;
+        translate: none;
+    }
+}
+
+@keyframes store-hero-product-in {
+    from {
+        opacity: 0;
+        translate: 60px 20px;
+        scale: 0.9;
+        rotate: 6deg;
+    }
+    to {
+        opacity: 1;
+        translate: none;
+        scale: 1;
+        rotate: 0deg;
+    }
+}
+
+@media (max-width: 1100px) {
+    .store-hero.is-fallback {
+        aspect-ratio: auto;
+        height: min(78vh, 680px);
+        min-height: 520px;
+    }
+
+    .store-hero-designed {
+        padding: 32px 48px 90px;
+        gap: 16px;
+    }
+
+    .store-hero-arrow {
+        display: none;
+    }
+}
+
+@media (max-width: 700px) {
+    .store-hero.is-fallback {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 4 / 5;
+    }
+
+    .store-hero.is-fallback .store-hero-slide.is-image .store-hero-img {
+        object-position: 8% center;
+    }
+
+    .store-hero-designed {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+        align-items: start;
+        padding: 28px 20px 72px;
+        text-align: center;
+    }
+
+    .store-hero-designed-copy {
+        align-items: center;
+        gap: 10px;
+        margin: 0 auto;
+    }
+
+    .store-hero-eyebrow {
+        font-size: 11px;
+    }
+
+    .store-hero-eyebrow::before {
+        display: none;
+    }
+
+    .store-hero-title {
+        font-size: 2.1rem;
+    }
+
+    .store-hero-text {
+        font-size: 0.9rem;
+    }
+
+    .store-hero-ctas {
+        justify-content: center;
+        margin-top: 4px;
+    }
+
+    .store-hero-ctas > * {
+        padding: 11px 20px;
+        font-size: 14px;
+    }
+
+    .store-hero-ctas .store-outline-btn {
+        display: none;
+    }
+
+    .store-hero-designed-media {
+        max-height: none;
+        min-height: 0;
+    }
+
+    .store-hero-footer {
+        bottom: 16px;
+        padding: 6px 12px;
+        gap: 12px;
+    }
+}

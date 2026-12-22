@@ -1,0 +1,267 @@
+/* Admin → Products → Collections, and the collection picker on product forms. */
+
+.collection-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.collection-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid #d9d9e3;
+  border-radius: 999px;
+  background: #fff;
+  color: #374151;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.collection-chip:hover:not(:disabled) {
+  border-color: #a38654;
+}
+
+.collection-chip.is-selected {
+  border-color: #111827;
+  background: #111827;
+  color: #fff;
+}
+
+.collection-chip.is-inactive:not(.is-selected) {
+  border-style: dashed;
+  color: #9ca3af;
+}
+
+.collection-chip:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.collection-picker-note {
+  margin: 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.collection-picker-note.is-error {
+  color: #b91c1c;
+}
+
+.collection-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 24px;
+  text-align: center;
+  color: #6b7280;
+}
+
+.collection-empty-state h2 {
+  margin: 4px 0 0;
+  font-size: 18px;
+  color: #111827;
+}
+
+.collection-row-inactive td {
+  opacity: 0.6;
+}
+
+.collection-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #111827;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.collection-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.collection-pills .cms-status-pill {
+  border: none;
+  cursor: pointer;
+}
+
+.collection-pills .cms-status-pill:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.role-btn-delete {
+  background: #dc2626;
+  color: #fff;
+  border: 1px solid #dc2626;
+}
+
+.role-btn-delete:hover {
+  background: #b91c1c;
+}
+
+/* Products modal */
+.collection-products-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.collection-products-layout h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.collection-empty {
+  margin: 12px 0 0;
+  padding: 18px;
+  border: 1px dashed #d1d5db;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.collection-search {
+  position: relative;
+  margin: 8px 0 12px;
+}
+
+.collection-search svg {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  color: #9ca3af;
+  transform: translateY(-50%);
+}
+
+.collection-search .form-control {
+  padding-left: 34px;
+}
+
+.collection-product-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 460px;
+  overflow-y: auto;
+}
+
+.collection-product-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border: 1px solid #ececf2;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.collection-product-list button {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+  color: #374151;
+}
+
+.collection-product-list button:hover:not(:disabled) {
+  background: #f3f4f6;
+}
+
+.collection-product-list button.is-danger:hover {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.collection-product-list button:disabled {
+  opacity: 0.35;
+}
+
+.collection-product-index {
+  width: 20px;
+  text-align: center;
+  font-weight: 700;
+  color: #9ca3af;
+}
+
+.collection-product-thumb {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #f3f4f6;
+}
+
+.collection-product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.collection-product-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.collection-product-status {
+  margin-inline-start: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 11px;
+  text-transform: capitalize;
+}
+
+/* Collection chips in the product list */
+.product-collection-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #f5efe4;
+  color: #7a5f2f;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .collection-products-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.product-collection-filter {
+  width: auto;
+  min-width: 170px;
+}
+
+.product-cell-meta {
+  flex-wrap: wrap;
+  gap: 4px;
+}

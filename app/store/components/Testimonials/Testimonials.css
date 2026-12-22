@@ -1,0 +1,121 @@
+.store-testimonials {
+    background:
+        radial-gradient(circle at 10% 0%, rgba(163, 134, 84, 0.12), transparent 40%),
+        radial-gradient(circle at 90% 100%, rgba(163, 134, 84, 0.1), transparent 45%),
+        #faf7f1;
+}
+
+.store-testimonials-score {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.store-testimonial {
+    position: relative;
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 32px 28px 26px;
+    border-radius: 22px;
+    background: #fff;
+    border: 1px solid #efe8dc;
+    box-shadow: 0 6px 20px rgba(60, 40, 10, 0.05);
+    overflow: hidden;
+    transition:
+        transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1),
+        box-shadow 0.45s ease;
+}
+
+.store-testimonial:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 40px rgba(60, 40, 10, 0.12);
+}
+
+.store-testimonial-quote {
+    position: absolute;
+    top: -26px;
+    inset-inline-end: 18px;
+    font-family: var(--font-brand-serif), Georgia, serif;
+    font-size: 150px;
+    line-height: 1;
+    color: rgba(163, 134, 84, 0.16);
+    pointer-events: none;
+    transition: translate 0.5s ease, color 0.5s ease;
+}
+
+.store-testimonial:hover .store-testimonial-quote {
+    translate: 0 8px;
+    color: rgba(163, 134, 84, 0.3);
+}
+
+.store-testimonial blockquote {
+    margin: 0;
+    flex: 1;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--store-text);
+}
+
+.store-testimonial figcaption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid #f2ede4;
+}
+
+.store-testimonial-avatar {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d8bd86, #a38654);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.store-testimonial-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    font-size: 13px;
+    color: var(--store-muted);
+}
+
+.store-testimonial-meta strong {
+    font-size: 15px;
+    color: var(--store-ink);
+}
+
+.store-testimonial-verified {
+    margin-inline-start: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex: none;
+    font-size: 11px;
+    font-weight: 600;
+    color: #1f7a4d;
+}
+
+@media (max-width: 600px) {
+    .store-testimonial {
+        padding: 26px 20px 20px;
+    }
+
+    .store-testimonial blockquote {
+        font-size: 14px;
+    }
+
+    .store-testimonial-verified {
+        display: none;
+    }
+}

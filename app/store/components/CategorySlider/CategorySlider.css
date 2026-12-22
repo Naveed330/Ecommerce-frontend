@@ -1,0 +1,120 @@
+.store-category-slider .store-carousel-track {
+    padding-top: 18px;
+}
+
+.store-category-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+}
+
+.store-category-tile-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 30%, #fff 0%, var(--tile-tint, #f0f0eb) 70%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+    transition:
+        transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1),
+        box-shadow 0.5s ease;
+}
+
+.store-category-tile-media img {
+    position: absolute;
+    z-index: 1;
+    top: 14%;
+    left: 14%;
+    width: 72%;
+    height: 72%;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 16px rgba(60, 40, 10, 0.18));
+    transition:
+        scale 0.6s cubic-bezier(0.22, 0.61, 0.36, 1),
+        rotate 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* Gold conic ring that draws itself around the circle on hover. */
+.store-category-tile-ring {
+    position: absolute;
+    inset: -6px;
+    z-index: -1;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--store-gold), #e6d2a8, var(--store-gold), transparent 75%);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+    opacity: 0;
+    scale: 0.92;
+    transition:
+        opacity 0.4s ease,
+        scale 0.5s ease;
+}
+
+.store-category-tile-name {
+    font-family: var(--font-brand-serif), "Cormorant Garamond", serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--store-ink);
+}
+
+.store-category-tile-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--store-gold);
+    opacity: 0;
+    translate: 0 -6px;
+    transition:
+        opacity 0.35s ease,
+        translate 0.35s ease;
+}
+
+@media (hover: hover) {
+    .store-category-tile:hover .store-category-tile-media {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 36px rgba(60, 40, 10, 0.14);
+    }
+
+    .store-category-tile:hover .store-category-tile-media img {
+        scale: 1.1;
+        rotate: -4deg;
+    }
+
+    .store-category-tile:hover .store-category-tile-ring {
+        opacity: 1;
+        scale: 1;
+        animation: store-spin 6s linear infinite;
+    }
+
+    .store-category-tile:hover .store-category-tile-cta {
+        opacity: 1;
+        translate: none;
+    }
+}
+
+@media (hover: none) {
+    .store-category-tile-cta {
+        opacity: 1;
+        translate: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .store-category-tile-name {
+        font-size: 16px;
+    }
+
+    .store-category-tile-cta {
+        font-size: 10px;
+    }
+}

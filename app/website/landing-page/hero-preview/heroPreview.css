@@ -1,0 +1,23 @@
+/* Hero preview rendered inside the admin editor's iframe. */
+
+.hero-preview-root {
+  min-height: 100vh;
+  background: #fff;
+}
+
+/* The storefront section padding is meant for full pages; keep a slim frame here. */
+.hero-preview-root .store-section {
+  padding: 16px;
+}
+
+.hero-preview-message {
+  margin: 0;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--store-muted);
+  font-size: 15px;
+}
+
+.hero-preview-message.is-error {
+  color: var(--store-red);
+}

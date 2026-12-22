@@ -1,0 +1,525 @@
+/* =========================================================
+   STOREFRONT THEME
+   Scoped tokens + resets for the public "Oudwood Boutique" storefront
+   (app/store). Kept separate from the admin theme in app/globals.css.
+========================================================= */
+
+.store-page {
+  --store-ink: #000000;
+  --store-text: #232323;
+  --store-muted: #696985;
+  --store-red: #e4010f;
+  --store-gold: #a38654;
+  --store-banner: #f0f0eb;
+  --store-surface: #ffffff;
+  --store-border: #000000;
+
+  background: var(--store-surface);
+  color: var(--store-text);
+  font-family: var(--font-geist-sans), "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  /* Keeps slide-in animations from causing sideways scroll; `clip` (unlike `hidden`) keeps sticky working. */
+  overflow-x: clip;
+  /* Sticky footer: short pages still push the footer to the bottom of the viewport. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Full width keeps auto-margin sections (max-width + margin: 0 auto) from shrinking in the flex column. */
+.store-page > * {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.store-page > .store-footer {
+  margin-top: auto;
+}
+
+.store-page * {
+  box-sizing: border-box;
+}
+
+.store-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.store-page img {
+  max-width: 100%;
+  display: block;
+}
+
+.store-page button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.store-section {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 64px 120px;
+}
+
+.store-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+
+.store-section-title {
+  font-family: var(--font-geist-sans), "Inter", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+  color: var(--store-ink);
+  margin: 0;
+}
+
+/* Arabic text reads better with a little more line height and no negative tracking. */
+html[dir="rtl"] .store-page {
+  line-height: 1.65;
+}
+
+html[dir="rtl"] .store-page h1,
+html[dir="rtl"] .store-page h2,
+html[dir="rtl"] .store-page h3,
+html[dir="rtl"] .store-page h4 {
+  letter-spacing: 0;
+}
+
+/* ---------- Marketplace home (Amazon/Noon density) ---------- */
+
+.store-home {
+  --home-gutter: clamp(14px, 2.4vw, 32px);
+  padding-bottom: 32px;
+}
+
+.store-home .store-section {
+  max-width: none;
+  padding-inline: var(--home-gutter);
+}
+
+.store-home > .store-section {
+  padding-top: 22px;
+  padding-bottom: 22px;
+}
+
+.store-home > .store-section:first-child {
+  padding-top: 24px;
+}
+
+.store-home .store-section-head {
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.store-see-more {
+  font-size: 14px;
+  color: var(--store-muted);
+  text-decoration: underline;
+}
+
+.store-outline-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--store-border);
+  background: transparent;
+  color: var(--store-ink);
+  padding: 16px 28px;
+  font-size: 16px;
+  white-space: nowrap;
+  transition: color 0.35s ease;
+}
+
+/* Ink fill that sweeps in from the reading-start edge on hover. */
+.store-outline-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--store-ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+html[dir="rtl"] .store-outline-btn::before {
+  transform-origin: right center;
+}
+
+.store-outline-btn img {
+  transition: filter 0.35s ease;
+}
+
+.store-outline-btn:hover,
+.store-outline-btn:focus-visible {
+  color: #fff;
+}
+
+.store-outline-btn:hover::before,
+.store-outline-btn:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.store-outline-btn:hover img,
+.store-outline-btn:focus-visible img {
+  filter: invert(1);
+}
+
+.store-see-more {
+  transition: color 0.2s ease, text-underline-offset 0.2s ease;
+  text-underline-offset: 3px;
+}
+
+.store-see-more:hover {
+  color: var(--store-ink);
+  text-underline-offset: 6px;
+}
+
+/* Page enter animation (store/template.tsx and the home page). */
+.store-route {
+  display: block;
+  animation: store-fade-up 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@media (max-width: 1100px) {
+  .store-section {
+    padding: 48px 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .store-section {
+    padding: 36px 20px;
+  }
+
+  .store-section-head {
+    margin-bottom: 20px;
+    gap: 12px;
+  }
+
+  .store-section-title {
+    font-size: 21px;
+  }
+
+  .store-see-more {
+    flex: none;
+    font-size: 13px;
+  }
+
+  .store-outline-btn {
+    padding: 14px 22px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 380px) {
+  .store-section {
+    padding: 28px 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .store-home > .store-section {
+    padding: 14px 14px;
+  }
+
+  .store-home .store-section-head {
+    margin-bottom: 12px;
+  }
+}
+
+/* ---------- Mobile readability floor ----------
+   Keeps secondary copy at a comfortable size on phones (min ~13px), with Arabic
+   glyphs nudged up slightly since they render smaller at the same font-size. */
+@media (max-width: 640px) {
+  .store-page {
+    font-size: 15px;
+  }
+
+  .store-page .store-topbar-message,
+  .store-page .store-breadcrumb,
+  .store-page .store-cart-variant,
+  .store-page .store-drawer-item-variant,
+  .store-page .store-drawer-secure,
+  .store-page .store-product-meta,
+  .store-page .store-product-was,
+  .store-page .store-co-option-meta,
+  .store-page .store-co-method-note,
+  .store-page .store-co-secure {
+    font-size: 13px;
+  }
+
+  .store-page .store-category-tile-cta,
+  .store-page .store-deal-label,
+  .store-page .store-testimonial-verified {
+    font-size: 12px;
+  }
+
+  html[dir="rtl"] .store-page .store-product-name,
+  html[dir="rtl"] .store-page .store-quad-label,
+  html[dir="rtl"] .store-page .store-section-subtitle {
+    font-size: 15px;
+  }
+}
+
+/* =========================================================
+   SHARED PAGE CHROME
+   Reusable pieces for the inner storefront pages (category,
+   details, cart, checkout, help-center, etc.)
+========================================================= */
+
+.store-page-section {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 40px 120px 80px;
+}
+
+.store-breadcrumb {
+  text-align: center;
+  font-size: 14px;
+  color: var(--store-muted);
+  margin: 0 0 12px;
+}
+
+.store-breadcrumb a {
+  color: var(--store-muted);
+}
+
+.store-page-title {
+  text-align: center;
+  font-family: var(--font-brand-serif), "Cormorant Garamond", serif;
+  font-weight: 600;
+  font-size: 32px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0 0 32px;
+}
+
+.store-solid-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--store-ink);
+  background: var(--store-ink);
+  color: #fff !important;
+  padding: 14px 24px;
+  font-size: 15px;
+  white-space: nowrap;
+  transition: opacity 0.2s ease, box-shadow 0.3s ease, translate 0.3s ease;
+}
+
+/* Light sheen that glides across the button on hover. */
+.store-solid-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 40%;
+  z-index: -1;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+}
+
+.store-solid-btn:hover:not(:disabled) {
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  translate: 0 -2px;
+}
+
+.store-solid-btn:hover:not(:disabled)::after {
+  left: 120%;
+}
+
+.store-solid-btn:active:not(:disabled) {
+  translate: 0 0;
+}
+
+.store-solid-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.store-panel {
+  background: var(--store-banner);
+  padding: 24px;
+}
+
+.store-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--store-muted);
+}
+
+.store-field input,
+.store-field select,
+.store-field textarea {
+  font: inherit;
+  padding: 12px 14px;
+  border: 1px solid var(--store-border);
+  background: #fff;
+  color: var(--store-text);
+}
+
+.store-field textarea {
+  resize: vertical;
+}
+
+.store-summary-panel {
+  background: var(--store-banner);
+  padding: 28px;
+  min-width: 0;
+}
+
+.store-summary-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 20px;
+}
+
+.store-summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 14px;
+  color: var(--store-muted);
+}
+
+.store-summary-row.store-summary-total {
+  color: var(--store-ink);
+  font-weight: 600;
+  font-size: 16px;
+  border-top: 1px solid var(--store-border);
+  padding-top: 14px;
+  margin-top: 6px;
+}
+
+.store-summary-panel .store-solid-btn {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.store-promo-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.store-promo-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--store-border);
+  font: inherit;
+  background: #fff;
+}
+
+.store-promo-row .store-outline-btn {
+  padding: 10px 16px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1100px) {
+  .store-page-section {
+    padding: 32px 32px 56px;
+  }
+}
+
+@media (max-width: 600px) {
+  .store-page-section {
+    padding: 24px 20px 40px;
+  }
+
+  .store-page-title {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 380px) {
+  .store-page-section {
+    padding: 20px 12px 32px;
+  }
+}
+
+/* Plain <img> equivalent of next/image `fill` for CMS media served from the API host. */
+.store-cms-fill {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Placeholder shown while the dynamic landing page loads. */
+.store-home-loading {
+    display: grid;
+    gap: 24px;
+    padding: 24px 0;
+}
+
+.store-home-loading span {
+    display: block;
+    height: 320px;
+    border-radius: 18px;
+    background: linear-gradient(90deg, #f3eee6 25%, #faf7f2 50%, #f3eee6 75%);
+    background-size: 200% 100%;
+    animation: store-home-shimmer 1.4s ease-in-out infinite;
+}
+
+.store-home-loading span + span {
+    height: 180px;
+}
+
+@keyframes store-home-shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+}
+
+.store-page .store-previous-price {
+    color: #706d68;
+    font-size: 0.9em;
+    font-weight: 400;
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
+    white-space: nowrap;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.store-search-price:has(.store-previous-price),
+.store-drawer-item-price:has(.store-previous-price) {
+    display: grid;
+    justify-items: end;
+    gap: 2px;
+    font-variant-numeric: tabular-nums;
+}
+
+.store-page .store-product-pricing:has(.store-previous-price) .store-product-price,
+.store-page .store-search-price:has(.store-previous-price),
+.store-page .store-cart-unit:has(.store-previous-price) {
+    color: #ad2026;
+    font-weight: 700;
+}
+
+.store-page .store-product-was .store-previous-price {
+    font-size: 13px;
+}
+
+.store-page .store-details-price-row,
+.store-page .store-cart-unit {
+    flex-wrap: wrap;
+}

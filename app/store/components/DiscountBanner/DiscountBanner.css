@@ -1,0 +1,147 @@
+.store-discount {
+    position: relative;
+    width: 100%;
+    padding: 80px 112px;
+    overflow: hidden;
+}
+
+.store-discount-bg {
+    object-fit: cover;
+    z-index: 0;
+}
+
+.store-discount-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1216px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.store-discount-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 27px;
+    max-width: 600px;
+}
+
+.store-discount-heading {
+    position: relative;
+    display: inline-block;
+}
+
+.store-discount-brush {
+    position: absolute;
+    left: -16px;
+    top: -10px;
+    width: 280px;
+    height: auto;
+    z-index: 0;
+    transform: scaleY(-1) rotate(180deg);
+}
+
+/* Brush stroke paints in once the heading has been revealed on scroll. */
+.store-motion .store-discount-copy[data-reveal]:not([data-revealed]) .store-discount-brush {
+    clip-path: inset(0 0 0 100%);
+}
+
+.store-motion .store-discount-copy[data-revealed] .store-discount-brush {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 1s cubic-bezier(0.65, 0, 0.35, 1) 0.35s;
+}
+
+.store-discount-heading h2 {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-family: var(--font-brand-serif), "Cormorant Garamond", serif;
+    font-weight: 500;
+    font-size: 48px;
+    text-transform: uppercase;
+    color: var(--store-text);
+}
+
+.store-discount-copy p {
+    margin: 0;
+    color: #616161;
+    font-size: 16px;
+    line-height: 1.9;
+    max-width: 540px;
+}
+
+.store-discount-copy .store-outline-btn {
+    width: fit-content;
+}
+
+.store-discount-product {
+    flex: none;
+}
+
+.store-discount-product img {
+    filter: drop-shadow(0 24px 22px rgba(0, 0, 0, 0.18));
+    animation: store-bob 5.5s ease-in-out infinite;
+}
+
+@media (max-width: 1100px) {
+    .store-discount {
+        padding: 64px 32px;
+    }
+
+    .store-discount-heading h2 {
+        font-size: 40px;
+    }
+
+    .store-discount-product img {
+        width: 220px;
+        height: auto;
+    }
+}
+
+@media (max-width: 900px) {
+    .store-discount {
+        padding: 48px 24px;
+    }
+
+    .store-discount-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .store-discount-copy {
+        align-items: center;
+    }
+
+    .store-discount-heading h2 {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 600px) {
+    .store-discount {
+        padding: 36px 16px;
+    }
+
+    .store-discount-copy {
+        gap: 18px;
+    }
+
+    .store-discount-heading h2 {
+        font-size: 26px;
+    }
+
+    .store-discount-brush {
+        width: 200px;
+    }
+
+    .store-discount-copy p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .store-discount-product img {
+        width: 170px;
+    }
+}

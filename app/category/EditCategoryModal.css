@@ -1,0 +1,204 @@
+.category-edit-modal .modal-content {
+    border: 1px solid var(--app-border);
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.category-edit-modal form {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.category-edit-modal .modal-header,
+.category-edit-modal .modal-body,
+.category-edit-modal .modal-footer {
+    padding: 24px;
+}
+
+.category-edit-modal .modal-header {
+    align-items: flex-start;
+    border-bottom: 1px solid var(--app-border-soft);
+}
+
+.category-edit-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.category-edit-heading > div {
+    min-width: 0;
+}
+
+.category-edit-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    color: var(--app-gold-dark);
+    background: var(--app-gold-soft);
+}
+
+.category-edit-modal .modal-title {
+    color: var(--app-ink);
+    font-size: 22px;
+    font-weight: 650;
+}
+
+.category-edit-heading p,
+.category-edit-status p {
+    margin: 4px 0 0;
+    color: var(--app-muted);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.category-edit-section-title {
+    margin-bottom: 18px;
+    color: var(--app-ink);
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.category-edit-modal .form-label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.category-edit-optional {
+    color: var(--app-muted);
+    font-weight: 400;
+}
+
+.category-edit-modal .form-control {
+    border-color: var(--app-border);
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.category-edit-modal .form-control:focus {
+    border-color: var(--app-gold);
+    box-shadow: 0 0 0 3px var(--app-gold-soft);
+}
+
+.category-edit-modal .form-control.is-invalid {
+    border-color: var(--app-danger);
+}
+
+.category-edit-modal textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.category-edit-modal .form-text {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+.category-edit-image {
+    display: grid;
+    place-items: center;
+    height: 190px;
+    border: 1px dashed var(--app-border);
+    border-radius: 12px;
+    background: var(--app-surface-alt);
+    overflow: hidden;
+}
+
+.category-edit-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.category-edit-image-empty {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    color: var(--app-muted);
+    font-size: 13px;
+}
+
+.category-edit-image-caption {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 12px 0;
+    color: var(--app-muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.category-edit-image-caption svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.category-edit-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px;
+    border: 1px solid var(--app-border);
+    border-radius: 12px;
+    background: var(--app-surface-alt);
+}
+
+.category-edit-status.is-active {
+    border-color: #b7dfc8;
+    background: var(--app-success-soft);
+}
+
+.category-edit-status .form-check {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.category-edit-status .form-check-input:checked {
+    background-color: var(--app-success);
+    border-color: var(--app-success);
+}
+
+.category-edit-modal .modal-footer {
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid var(--app-border-soft);
+    background: var(--app-surface-alt);
+}
+
+.category-edit-save-note {
+    color: var(--app-muted);
+    font-size: 12px;
+}
+
+@media (max-width: 575px) {
+    .category-edit-modal .modal-header,
+    .category-edit-modal .modal-body,
+    .category-edit-modal .modal-footer {
+        padding: 18px;
+    }
+
+    .category-edit-heading {
+        gap: 10px;
+    }
+
+    .category-edit-modal .modal-title {
+        font-size: 20px;
+    }
+
+    .category-edit-modal .role-modal-actions {
+        display: flex;
+        width: 100%;
+    }
+
+    .category-edit-modal .role-modal-actions > button {
+        flex: 1;
+    }
+}
