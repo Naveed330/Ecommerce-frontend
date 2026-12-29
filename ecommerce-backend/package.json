@@ -1,0 +1,35 @@
+{
+  "name": "ecommerce",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js",
+    "seed:permissions": "node seeds/permissionSeed.js",
+    "seed": "node seeds/seed.js",
+    "email:worker": "node scripts/emailQueueWorker.js",
+    "test": "node --check server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1133.0",
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.10.1",
+    "multer": "^2.4.0",
+    "nodemailer": "^10.0.10",
+    "nodemon": "^3.1.14",
+    "path": "^0.12.7",
+    "redis": "^6.2.1",
+    "socket.io": "^4.8.3",
+    "stripe": "^23.1.0",
+    "swagger-ui-express": "^5.0.1"
+  }
+}

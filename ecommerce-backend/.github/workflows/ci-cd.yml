@@ -1,0 +1,43 @@
+
+name: Node.js CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Get source code
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Install Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Install dependencies
+      - name: Install Dependencies
+        run: npm ci
+
+      # Run linting
+      - name: Run Lint
+        run: npm run lint --if-present
+
+      # Run tests
+      - name: Run Tests
+        run: npm test -- --runInBand
+
+      # Build application
+      - name: Build Application
+        run: npm run build
