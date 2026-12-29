@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useDispatch, useSelector } from "react-redux";
 import { FiCheck, FiChevronLeft, FiChevronRight, FiHeart, FiPlus, FiShoppingBag, FiStar, FiTruck, FiZap } from "react-icons/fi";
-import { useLocale } from "@/app/store/locale/LocaleContext";
+// import { useLocale } from "@/app/store/locale/LocaleContext";
 import type { AppDispatch, RootState } from "@/app/redux/store";
 import { addToCart, toggleWishlist } from "@/app/redux/slices/storeCartSlice";
 import { pickArabicField } from "@/app/store/locale/dynamicText";
@@ -14,7 +14,7 @@ import { isSaleLive, useSaleNow } from "../../lib/useSaleClock";
 import { productHref } from "../../lib/productLinks";
 import SaleTimer from "../SaleTimer/SaleTimer";
 import "./ProductSection.css";
-
+import { useLocale } from '../../../store/locale/LocaleContext';
 export interface ProductImage {
     url: string;
     alt?: string;
