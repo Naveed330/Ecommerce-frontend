@@ -1,0 +1,131 @@
+.store-feature-strip {
+    background: var(--store-gold);
+    padding: 16px max(130px, calc((100% - 1440px) / 2 + 130px));
+    overflow: hidden;
+}
+
+.store-feature-track {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 40px;
+    justify-content: center;
+}
+
+.store-feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+    animation: store-fade-up 0.6s ease both;
+    animation-delay: calc(var(--feature-index, 0) * 90ms + 200ms);
+}
+
+.store-feature-item.is-clone {
+    display: none;
+}
+
+.store-feature-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fff;
+    flex: none;
+    animation: store-feature-pulse 2.4s ease-in-out infinite;
+    animation-delay: calc(var(--feature-index, 0) * 300ms);
+}
+
+@keyframes store-feature-pulse {
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6);
+    }
+    50% {
+        box-shadow: 0 0 0 5px rgba(255, 255, 255, 0);
+    }
+}
+
+@keyframes store-marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes store-marquee-rtl {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(50%);
+    }
+}
+
+@media (max-width: 1100px) {
+    .store-feature-strip {
+        padding: 16px 32px;
+    }
+
+    .store-feature-track {
+        gap: 16px 32px;
+    }
+}
+
+/* Narrow screens: one continuously scrolling line instead of several wrapped rows. */
+@media (max-width: 768px) {
+    .store-feature-strip {
+        padding: 14px 0;
+    }
+
+    .store-feature-track {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 0;
+        width: max-content;
+        animation: store-marquee 24s linear infinite;
+    }
+
+    html[dir="rtl"] .store-feature-track {
+        animation-name: store-marquee-rtl;
+    }
+
+    .store-feature-strip:hover .store-feature-track {
+        animation-play-state: paused;
+    }
+
+    .store-feature-item,
+    .store-feature-item.is-clone {
+        display: flex;
+        padding-inline-end: 32px;
+        font-size: 14px;
+        gap: 10px;
+        animation: none;
+    }
+
+    .store-feature-dot {
+        width: 6px;
+        height: 6px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 768px) {
+    .store-feature-track {
+        flex-wrap: wrap;
+        justify-content: center;
+        width: auto;
+        gap: 10px 20px;
+        padding: 0 16px;
+    }
+
+    .store-feature-item {
+        padding-inline-end: 0;
+    }
+
+    .store-feature-item.is-clone {
+        display: none;
+    }
+}

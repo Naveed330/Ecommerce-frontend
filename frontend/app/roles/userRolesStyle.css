@@ -1,0 +1,340 @@
+/* Page shell, header and header button styles live in app/globals.css */
+
+.all-roles-container {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e7e7e7;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* Table */
+.roles-table {
+  --bs-table-bg: #ffffff;
+  --bs-table-color: #333333;
+  --bs-table-border-color: #eeeeee;
+
+  width: 100%;
+  margin: 0;
+}
+
+.category-table-wrapper {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e9ecef;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.roles-table_category {
+  margin-bottom: 0;
+  vertical-align: middle;
+}
+
+/* Header */
+.roles-table_category thead th {
+  background: #f8f9fa;
+  color: #343a40;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 15px 18px;
+  border-bottom: 1px solid #e9ecef;
+  white-space: nowrap;
+}
+
+/* Body */
+.roles-table_category tbody td {
+  padding: 15px 18px;
+  font-size: 14px;
+  color: #495057;
+  border-bottom: 1px solid #f0f1f3;
+}
+
+/* Remove border from last row */
+.roles-table_category tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Hover */
+.roles-table_category tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.roles-table_category tbody tr:hover {
+  background-color: #fafafa;
+}
+
+/* Index */
+.category-index {
+  width: 60px;
+  color: #8a8f98 !important;
+  font-size: 13px !important;
+}
+
+/* Category name */
+.category-name {
+  font-weight: 500;
+  color: #212529 !important;
+}
+
+/* Actions */
+.category-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+.category-action-btn {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Edit */
+.category-action-btn.edit {
+  color: #495057;
+}
+
+.category-action-btn.edit:hover {
+  background: #212529;
+  border-color: #212529;
+  color: #ffffff;
+}
+
+/* Delete */
+.category-action-btn.delete {
+  color: #dc3545;
+}
+
+.category-action-btn.delete:hover {
+  background: #dc3545;
+  border-color: #dc3545;
+  color: #ffffff;
+}
+
+/* Empty state */
+.category-empty {
+  text-align: center;
+  padding: 40px 20px !important;
+  color: #8a8f98 !important;
+  font-size: 14px !important;
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+
+  .roles-table_category thead th,
+  .roles-table_category tbody td {
+    padding: 12px;
+  }
+
+  .category-index {
+    width: 45px;
+  }
+
+  .category-action-btn {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* Header */
+.roles-table thead th {
+  background: #f8f9fa !important;
+  color: #555555;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 15px 18px;
+  border-bottom: 1px solid #e5e5e5;
+  white-space: nowrap;
+}
+
+/* Body */
+.roles-table tbody td {
+  background: #ffffff;
+  color: #444444;
+  font-size: 14px;
+  padding: 16px 18px;
+  border-bottom: 1px solid #f0f0f0;
+  vertical-align: middle;
+}
+
+/* Last row */
+.roles-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Row hover */
+.roles-table.table-hover>tbody>tr:hover>* {
+  --bs-table-accent-bg: #fafafa;
+  color: #333333;
+}
+
+.roles-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+/* Number */
+.roles-table tbody td:first-child {
+  width: 150px;
+  color: #999999;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Role */
+.role-name {
+  display: inline-flex;
+  align-items: center;
+  color: #222222;
+  font-size: 14px;
+  font-weight: 600;
+  position: relative;
+  padding-left: 12px;
+}
+
+/* Gold indicator beside role */
+.role-name::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 4px;
+  height: 18px;
+  background: #d4af37;
+  border-radius: 4px;
+  transform: translateY(-50%);
+}
+
+/* Module */
+.module-name {
+  color: #333333;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Submodule */
+.submodule-name {
+  display: inline-block;
+  color: #666666;
+  background: #f7f7f7;
+  border: 1px solid #eeeeee;
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Permission badge */
+.permission-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 68px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+  border: none;
+}
+
+/* Create */
+.permission-badge.bg-success {
+  background: #eaf7ef !important;
+  color: #198754 !important;
+}
+
+/* Update */
+.permission-badge.bg-primary {
+  background: #edf4ff !important;
+  color: #0d6efd !important;
+}
+
+/* Delete */
+.permission-badge.bg-danger {
+  background: #fff0f1 !important;
+  color: #dc3545 !important;
+}
+
+/* Read */
+.permission-badge.bg-secondary {
+  background: #f1f2f4 !important;
+  color: #5f6368 !important;
+}
+
+/* Empty state */
+.empty-table {
+  text-align: center;
+  color: #999999 !important;
+  padding: 45px 20px !important;
+  font-size: 14px;
+}
+
+/* No permissions */
+.no-permissions {
+  color: #999999;
+  font-size: 13px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .all-roles-container {
+    border-radius: 8px;
+  }
+
+  .roles-table thead th {
+    padding: 12px;
+    font-size: 11px;
+  }
+
+  .roles-table tbody td {
+    padding: 13px 12px;
+    font-size: 13px;
+  }
+
+  .role-name {
+    font-size: 13px;
+  }
+
+  .module-name {
+    font-size: 13px;
+  }
+}
+
+
+
+/* Create role modal: permission groups */
+.permission-module-title {
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f0f1f3;
+  color: #111111;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.permission-submodule {
+  padding: 12px 14px;
+  border: 1px solid #e7e8eb;
+  border-radius: 10px;
+  background: #fafafa;
+}
+
+.permission-submodule h6 {
+  color: #374151;
+  font-size: 13px;
+  font-weight: 700;
+}

@@ -1,0 +1,193 @@
+.store-home .store-section.store-hero-grid {
+  padding-block: 16px 0;
+  gap: 14px;
+  height: clamp(340px, 32vw, 500px);
+}
+
+.home-banner-loading {
+  margin: 16px var(--home-gutter) 0;
+  height: clamp(324px, 32vw, 484px);
+  background: #f5f2ed;
+  border-radius: 22px;
+}
+
+.store-home .store-hg-carousel {
+  border-radius: 22px;
+  min-height: 0;
+  touch-action: pan-y pinch-zoom;
+  animation: none;
+}
+
+.store-home .store-hg-carousel .store-hg-slide {
+  min-height: 0;
+  padding: 24px 6% 60px;
+}
+
+.store-home .store-hg-copy { overflow-wrap: anywhere; }
+.store-home .store-hg-carousel .store-hg-product { max-width: 42%; }
+
+.store-home .store-hg-controls {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  max-width: calc(100% - 96px);
+  color: white;
+  background: #211f1ce8;
+  border-radius: 24px;
+  box-shadow: 0 3px 12px #0001;
+}
+.store-home .store-hg-controls .store-hg-arrow {
+  position: static;
+  transform: none;
+  display: grid;
+  place-items: center;
+  opacity: 1;
+  flex: none;
+  color: inherit;
+  background: transparent;
+  box-shadow: none;
+}
+.store-home .store-hg-controls .is-next { order: 1; }
+.store-home .store-hg-controls .store-hg-arrow:hover { color: #ebca99; }
+.store-home .store-hg-controls .store-hg-dots {
+  position: static;
+  transform: none;
+  background: transparent;
+  gap: 0;
+  padding: 0;
+  min-width: 0;
+}
+.store-home .store-hg-controls .store-hg-dots button {
+  width: 26px;
+  height: 40px;
+  background: transparent;
+  border-radius: 8px;
+}
+.store-home .store-hg-dots button::before {
+  content: "";
+  position: absolute;
+  inset: 17px 3px;
+  background: #ffffff59;
+  border-radius: 8px;
+}
+.store-home .store-hg-controls .store-hg-dots button.is-active { width: 42px; }
+.store-home .store-hg-dots button.is-active::before { background: #ebca99; }
+.store-home .store-hg-dots .store-hg-dot-progress {
+  inset: 17px 3px;
+  border-radius: 8px;
+}
+.home-category-banners .store-hg-slide {
+  background: linear-gradient(115deg, #f9f3e9, #ead5b6);
+}
+.home-category-banners .store-hg-slide:nth-child(3n+2) {
+  background: linear-gradient(115deg, #f2f6fb, #cbd8ea);
+}
+.home-category-banners .store-hg-slide:nth-child(3n) {
+  background: linear-gradient(115deg, #f1f5ef, #ccdccc);
+}
+.home-category-banners .store-hg-copy .store-hg-tagline {
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.home-category-banners .store-hg-title {
+  font-size: clamp(32px, 5.2vw, 82px);
+  font-weight: 600;
+  letter-spacing: -.04em;
+}
+.home-category-banners .store-hg-slide .store-hg-product {
+  inset-inline-end: 8%;
+  top: 9%;
+  bottom: auto;
+  width: 36%;
+  height: 76%;
+  object-fit: contain;
+  filter: none;
+  animation: none;
+  mix-blend-mode: multiply;
+  border-radius: 20px;
+}
+
+@media (max-width: 900px) {
+  .store-home .store-section.store-hero-grid {
+    height: auto;
+    grid-template-rows: auto;
+    padding-top: 12px;
+  }
+  .store-home .store-hg-carousel, .home-banner-loading { height: 342px; }
+  .store-home .store-hg-carousel + .store-hg-side:last-child { grid-column: 1 / -1; }
+  .store-home .store-hg-carousel .store-hg-copy { gap: 8px; }
+}
+
+@media (max-width: 640px) {
+  .store-home .store-hg-carousel { border-radius: 16px; height: 320px; }
+  .store-home .store-hg-carousel .store-hg-slide { padding: 16px 5% 65px; }
+  .store-home .store-hg-carousel .store-hg-title { font-size: clamp(22px, 5.6vw, 30px); }
+  .store-home .store-hg-carousel .store-hg-text { font-size: 14px; line-height: 1.35; }
+  .store-home .store-hg-carousel .store-hg-cta { padding: 10px 14px; font-size: 13px; }
+  .store-home .store-hg-carousel .store-hg-copy.is-overlay { padding: 12px; }
+  .home-category-banners .store-hg-carousel { height: clamp(218px, 57vw, 290px); }
+  .home-category-banners .store-hg-carousel .store-hg-copy { max-width: 58%; }
+  .home-category-banners .store-hg-slide .store-hg-product {
+    inset-inline-end: 3%;
+    width: 39%;
+    height: 60%;
+  }
+}
+/* Keep campaign artwork separate from editable text on split banners. */
+.store-home > .store-hero-grid .store-hg-slide:not(.is-cms):not(.is-light) {
+  background-color: #f6ecdf;
+}
+.store-home > .store-hero-grid .store-hg-slide:not(.is-cms):not(.is-light) .store-hg-bg {
+  opacity: .18;
+  filter: blur(16px);
+  scale: 1.12;
+}
+.store-home > .store-hero-grid .store-hg-slide:not(.is-cms).is-align-start .store-hg-product {
+  inset-inline-end: 0;
+  top: 0;
+  width: 46%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  animation: none;
+  translate: none;
+  filter: none;
+}
+.store-home .store-hg-slide:not(.is-cms) .store-hg-copy {
+  max-width: 50%;
+  gap: clamp(8px, 1vw, 14px);
+}
+.store-home .store-hg-carousel .store-hg-slide .store-hg-title {
+  font-size: clamp(30px, 3.4vw, 56px);
+  line-height: 1.06;
+  font-weight: 650;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.store-home .store-hg-carousel .store-hg-text { font-size: clamp(14px, 1.25vw, 18px); }
+.store-home .store-hg-carousel .store-hg-cta { margin: 0; padding: 12px 20px; font-size: 14px; }
+@media (max-width: 640px) {
+
+  .store-home .store-hg-carousel .store-hg-slide .store-hg-title { font-size: clamp(20px, 5.5vw, 28px); }
+  .store-home .store-hg-carousel .store-hg-cta { padding: 10px 13px; font-size: 13px; }
+  .store-home .store-hg-carousel .store-hg-tag { padding: 5px 9px; font-size: 11px; }
+  .store-home > .store-hero-grid .store-hg-slide:not(.is-cms).is-align-start .store-hg-product { width: 42%; }
+  .store-home .store-hg-slide:not(.is-cms) .store-hg-copy { max-width: 56%; }
+  .store-home .store-hg-carousel .store-hg-text { font-size: 13px; }
+}
+
+.store-home > .store-hero-grid .store-hg-slide.is-align-start .store-hg-product.is-portrait {
+  object-fit: contain;
+  height: 75%;
+  top: 5%;
+}
+.store-home .store-hg-slide .store-hg-copy { min-width: 0; }
+@media (max-width: 400px) {
+  .store-home .store-hg-carousel .store-hg-copy.is-overlay { padding: 8px; }
+  .store-home .store-hg-carousel .store-hg-slide .store-hg-title { font-size: 19px; }
+}

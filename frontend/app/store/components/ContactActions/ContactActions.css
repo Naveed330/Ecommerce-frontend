@@ -1,0 +1,117 @@
+.store-contact-actions {
+  position: fixed;
+  z-index: 1040;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(88px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 11px;
+}
+
+.store-contact-action {
+  position: relative;
+  display: inline-flex;
+  width: 54px;
+  min-width: 54px;
+  height: 54px;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  box-shadow: 0 5px 16px rgba(15, 23, 42, 0.2), 0 1px 4px rgba(15, 23, 42, 0.08);
+  color: #fff;
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.store-contact-action:hover,
+.store-contact-action:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.24), 0 2px 6px rgba(15, 23, 42, 0.1);
+  color: #fff;
+}
+
+.store-contact-action:focus-visible {
+  outline: 3px solid #d7aa47;
+  outline-offset: 4px;
+}
+
+.store-contact-action.is-whatsapp {
+  background: linear-gradient(135deg, #21bd69, #11964d);
+}
+
+.store-contact-action img,
+.store-contact-action svg {
+  width: 23px;
+  height: 23px;
+  flex: 0 0 23px;
+}
+
+.store-contact-action img {
+  filter: brightness(0) invert(1);
+}
+
+.store-contact-action-label {
+  position: absolute;
+  right: calc(100% + 10px);
+  padding: 7px 11px;
+  border-radius: 7px;
+  background: #172033;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(4px);
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.store-contact-action:hover .store-contact-action-label,
+.store-contact-action:focus-visible .store-contact-action-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 600px) {
+  .store-contact-actions {
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(84px, env(safe-area-inset-bottom));
+  }
+
+  .store-contact-action {
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+    min-height: 48px;
+  }
+
+  .store-contact-action-label {
+    position: absolute;
+    right: calc(100% + 8px);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .store-contact-actions {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(80px, env(safe-area-inset-bottom));
+  }
+
+  .store-contact-action {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .store-contact-action {
+    transition: none;
+  }
+}

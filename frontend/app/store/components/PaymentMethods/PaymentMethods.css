@@ -1,0 +1,331 @@
+.store-paym {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(163, 134, 84, 0.35), transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(163, 134, 84, 0.22), transparent 45%),
+        linear-gradient(160deg, #15110c 0%, #070605 60%, #1d160d 100%);
+    color: #fff;
+}
+
+/* Slow drifting gold sparkle texture. */
+.store-paym::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    z-index: -1;
+    background-image:
+        radial-gradient(1.5px 1.5px at 20% 30%, rgba(232, 207, 156, 0.7), transparent),
+        radial-gradient(1px 1px at 60% 70%, rgba(255, 255, 255, 0.5), transparent),
+        radial-gradient(1.5px 1.5px at 80% 20%, rgba(232, 207, 156, 0.6), transparent),
+        radial-gradient(1px 1px at 35% 85%, rgba(255, 255, 255, 0.4), transparent);
+    background-size: 260px 260px;
+    animation: store-paym-drift 60s linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes store-paym-drift {
+    to {
+        translate: 260px 260px;
+    }
+}
+
+.store-paym-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 64px;
+    align-items: center;
+    padding-top: 88px;
+    padding-bottom: 88px;
+}
+
+.store-paym-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.store-paym-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #d8bd86;
+}
+
+.store-paym-title {
+    margin: 0;
+    font-family: var(--font-brand-serif), "Cormorant Garamond", serif;
+    font-size: clamp(2rem, 3.6vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1.05;
+}
+
+.store-paym-sub {
+    margin: 0;
+    max-width: 440px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.store-paym-card-stage {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    margin: 22px 0 10px;
+}
+
+.store-paym-card-float {
+    animation: store-paym-float 6s ease-in-out infinite;
+}
+
+@keyframes store-paym-float {
+    0%,
+    100% {
+        translate: 0 0;
+        rotate: -3deg;
+    }
+    50% {
+        translate: 0 -14px;
+        rotate: -1deg;
+    }
+}
+
+.store-paym-card-shadow {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    bottom: -26px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    filter: blur(14px);
+    animation: store-paym-shadow 6s ease-in-out infinite;
+}
+
+@keyframes store-paym-shadow {
+    0%,
+    100% {
+        scale: 1;
+        opacity: 0.8;
+    }
+    50% {
+        scale: 0.85;
+        opacity: 0.5;
+    }
+}
+
+.store-paym-secure {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 18px 0 0;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.store-paym-secure svg {
+    color: #6fd3a0;
+}
+
+/* ---------- Method tiles ---------- */
+
+.store-paym-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.store-paym-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    min-height: 140px;
+    padding: 20px 18px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    overflow: hidden;
+    transition:
+        transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1),
+        border-color 0.35s ease,
+        background 0.35s ease,
+        box-shadow 0.45s ease;
+}
+
+/* Gold edge highlight that sweeps around on hover. */
+.store-paym-tile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, #e8cf9c, transparent 40%, transparent 60%, #a38654);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+}
+
+.store-paym-tile:hover {
+    transform: translateY(-6px);
+    background: rgba(255, 255, 255, 0.09);
+    border-color: transparent;
+    box-shadow: 0 24px 40px rgba(0, 0, 0, 0.35), 0 0 40px rgba(216, 189, 134, 0.08);
+}
+
+.store-paym-tile:hover::before {
+    opacity: 1;
+}
+
+.store-paym-tile-logo {
+    display: flex;
+    align-items: center;
+    height: 44px;
+    margin-bottom: 10px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: #fff;
+    transition: scale 0.35s ease;
+}
+
+.store-paym-tile:hover .store-paym-tile-logo {
+    scale: 1.06;
+}
+
+.store-paym-tile-logo img {
+    display: block;
+}
+
+.store-paym-logo-row {
+    display: inline-flex;
+    gap: 6px;
+}
+
+.store-paym-mc {
+    position: relative;
+    display: inline-flex;
+}
+
+.store-paym-mc img + img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+}
+
+.store-paym-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    color: #635bff;
+}
+
+.store-paym-tamara {
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
+}
+
+.store-paym-tile:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+.store-paym-glyph {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+}
+
+.store-paym-stripe-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(99, 91, 255, 0.14);
+    border: 1px solid rgba(99, 91, 255, 0.35);
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.store-paym-tile-title {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.store-paym-tile-note {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.62);
+}
+
+.store-paym-tile-lock {
+    position: absolute;
+    top: 18px;
+    inset-inline-end: 18px;
+    color: rgba(255, 255, 255, 0.35);
+    transition: color 0.3s ease;
+}
+
+.store-paym-tile:hover .store-paym-tile-lock {
+    color: #d8bd86;
+}
+
+@media (max-width: 1100px) {
+    .store-paym-inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+        padding-top: 64px;
+        padding-bottom: 64px;
+    }
+
+    .store-paym-intro {
+        align-items: center;
+        text-align: center;
+    }
+}
+
+@media (max-width: 700px) {
+    .store-paym-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .store-paym-tile {
+        min-height: 0;
+        padding: 16px 14px;
+    }
+
+    .store-paym-tile-logo {
+        height: 38px;
+        margin-bottom: 6px;
+    }
+
+    .store-paym-tile-title {
+        font-size: 14px;
+    }
+
+    .store-paym-tile-note {
+        font-size: 12px;
+    }
+
+    .store-paym-card-stage {
+        max-width: 320px;
+    }
+}

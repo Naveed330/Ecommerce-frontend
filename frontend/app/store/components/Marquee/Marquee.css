@@ -1,0 +1,100 @@
+.store-marquee {
+    position: relative;
+    overflow: hidden;
+    padding: 18px 0;
+    background: var(--store-ink);
+    color: #fff;
+    rotate: -1.2deg;
+    margin: 24px -20px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12);
+}
+
+.store-marquee::before,
+.store-marquee::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 120px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.store-marquee::before {
+    left: 0;
+    background: linear-gradient(90deg, #000, transparent);
+}
+
+.store-marquee::after {
+    right: 0;
+    background: linear-gradient(-90deg, #000, transparent);
+}
+
+.store-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: store-marquee-scroll 38s linear infinite;
+}
+
+.store-marquee:hover .store-marquee-track {
+    animation-play-state: paused;
+}
+
+html[dir="rtl"] .store-marquee-track {
+    animation-name: store-marquee-scroll-rtl;
+}
+
+.store-marquee-group {
+    display: flex;
+    flex: none;
+}
+
+.store-marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
+    padding-inline-end: 22px;
+    font-family: var(--font-brand-serif), "Cormorant Garamond", serif;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.store-marquee-star {
+    color: #d8bd86;
+    font-size: 16px;
+    animation: store-spin 8s linear infinite;
+    display: inline-block;
+}
+
+@keyframes store-marquee-scroll {
+    to {
+        translate: -50% 0;
+    }
+}
+
+@keyframes store-marquee-scroll-rtl {
+    to {
+        translate: 50% 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .store-marquee {
+        padding: 12px 0;
+        margin: 12px -20px;
+    }
+
+    .store-marquee-item {
+        font-size: 17px;
+        gap: 14px;
+        padding-inline-end: 14px;
+    }
+
+    .store-marquee::before,
+    .store-marquee::after {
+        width: 48px;
+    }
+}

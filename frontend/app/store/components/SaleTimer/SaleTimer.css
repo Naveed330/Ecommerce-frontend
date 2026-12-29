@@ -1,0 +1,15 @@
+.store-sale-timer {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: #943324;
+}
+.store-sale-timer svg { flex: none; }
+.store-sale-timer strong { font-variant-numeric: tabular-nums; }
+.store-sale-start { flex-basis: 100%; font-weight: 400; color: #6d6258; }
+.store-product-card .store-sale-timer { color: #000; }
+.store-deal-bar .store-sale-timer { color: #ffe5b5; font-size: 14px; }

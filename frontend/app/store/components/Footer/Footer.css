@@ -1,0 +1,150 @@
+.store-footer {
+  background: #141413;
+  color: white;
+  border-top: 2px solid #c8ac80;
+}
+
+.store-footer-content {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: clamp(32px, 4vw, 60px) clamp(18px, 5vw, 76px) 30px;
+}
+
+.store-footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr repeat(3, minmax(0, 1fr)) minmax(0, 1.15fr);
+  gap: 28px;
+}
+
+.store-footer-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.store-footer-grid h2 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #e6cda6;
+}
+
+.store-footer-grid nav a {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 36px;
+  padding-block: 6px;
+  color: #cecdca;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.store-footer-grid nav a:is(:hover, :focus-visible) {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.store-footer a:focus-visible {
+  outline: 2px solid #e6cda6;
+  outline-offset: 3px;
+}
+
+.store-footer-social {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.store-footer-social a {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.store-footer-social img {
+  width: 16px;
+  height: 16px;
+  filter: invert(1) brightness(2);
+  transition: filter 0.2s ease;
+}
+
+.store-footer-social a:hover,
+.store-footer-social a:focus-visible {
+  transform: translateY(-2px);
+  border-color: #fff;
+  background: #fff;
+}
+
+.store-footer-social a:hover img,
+.store-footer-social a:focus-visible img {
+  filter: none;
+}
+
+
+.store-footer-base {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #ffffff29;
+  color: #bdbcb9;
+}
+
+.store-footer-base .store-pay-logo.is-cash img {
+  filter: brightness(0) invert(1);
+}
+
+.store-footer-base small {
+  font-size: 12px;
+}
+
+@media (max-width: 1000px) {
+  .store-footer-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .store-footer-identity {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 740px) {
+  .store-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+
+  .store-footer-grid nav a {
+    min-height: 42px;
+  }
+
+  .store-footer-grid h2 {
+    margin-bottom: 6px;
+  }
+
+  .store-footer-base {
+    flex-direction: column;
+    text-align: center;
+    padding-bottom: 60px;
+  }
+
+  .store-footer-base .store-pay-logos {
+    justify-content: center;
+  }
+}

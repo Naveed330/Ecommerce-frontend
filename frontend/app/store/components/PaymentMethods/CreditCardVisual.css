@@ -1,0 +1,250 @@
+/* =========================================================
+   CREDIT CARD VISUAL (3D flip + tilt)
+========================================================= */
+
+.store-cc {
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    width: 100%;
+    max-width: 380px;
+    aspect-ratio: 1.586;
+    perspective: 1200px;
+    container-type: inline-size;
+    direction: ltr;
+    color: #fff;
+    font-family: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+    user-select: none;
+}
+
+.store-cc-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+    transition: transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.store-cc.is-interactive .store-cc-inner {
+    transition: transform 0.25s ease-out;
+}
+
+.store-cc.is-flipped .store-cc-inner {
+    transform: rotateX(var(--tilt-x)) rotateY(calc(180deg + var(--tilt-y)));
+    transition: transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.store-cc-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 7% 7.5%;
+    border-radius: 18px;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.22), transparent 40%),
+        radial-gradient(circle at 10% 110%, rgba(216, 189, 134, 0.45), transparent 50%),
+        linear-gradient(135deg, #2b2116 0%, #0f0c08 55%, #3b2c18 100%);
+    box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.35),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    transition: background 0.6s ease;
+}
+
+.store-cc.is-visa .store-cc-face {
+    background:
+        radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.25), transparent 40%),
+        linear-gradient(135deg, #1a3d8f 0%, #0d1f4d 60%, #2856b8 100%);
+}
+
+.store-cc.is-mc .store-cc-face {
+    background:
+        radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.2), transparent 40%),
+        linear-gradient(135deg, #2b2b2b 0%, #0d0d0d 55%, #5a2a0f 100%);
+}
+
+.store-cc-face.is-back {
+    transform: rotateY(180deg);
+    padding: 8% 0 7%;
+}
+
+/* Moving glare that follows the pointer / sweeps on idle. */
+.store-cc-glare {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        110deg,
+        transparent calc(var(--glare-x, 30%) - 25%),
+        rgba(255, 255, 255, 0.18) var(--glare-x, 30%),
+        transparent calc(var(--glare-x, 30%) + 25%)
+    );
+    pointer-events: none;
+}
+
+.store-cc:not(.is-interactive) .store-cc-glare,
+.store-cc.is-interactive:not(:hover) .store-cc-glare {
+    animation: store-cc-glare 5s ease-in-out infinite;
+}
+
+@keyframes store-cc-glare {
+    0%,
+    100% {
+        translate: -60% 0;
+    }
+    50% {
+        translate: 60% 0;
+    }
+}
+
+.store-cc-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.store-cc-chip {
+    width: 17%;
+    aspect-ratio: 1.3;
+    border-radius: 6px;
+    background:
+        linear-gradient(90deg, transparent 32%, rgba(0, 0, 0, 0.25) 33%, transparent 35%, transparent 65%, rgba(0, 0, 0, 0.25) 66%, transparent 68%),
+        linear-gradient(0deg, transparent 45%, rgba(0, 0, 0, 0.25) 46%, transparent 55%),
+        linear-gradient(135deg, #f3dfa9, #c9a45c 50%, #f1d999);
+}
+
+.store-cc-wave {
+    display: inline-flex;
+    gap: 3px;
+    rotate: 90deg;
+}
+
+.store-cc-wave span {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    border-color: rgba(255, 255, 255, 0.75) transparent transparent transparent;
+    border-radius: 50%;
+}
+
+.store-cc-wave span:nth-child(2) {
+    width: 20px;
+    height: 20px;
+    margin-top: -3px;
+}
+
+.store-cc-wave span:nth-child(3) {
+    width: 26px;
+    height: 26px;
+    margin-top: -6px;
+}
+
+.store-cc-number {
+    display: flex;
+    justify-content: space-between;
+    font-size: clamp(15px, 5.4cqi, 22px);
+    letter-spacing: 0.08em;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.store-cc-number span {
+    animation: store-fade-in 0.3s ease;
+}
+
+.store-cc-bottom {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+.store-cc-field {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.store-cc-field.is-holder {
+    flex: 1;
+}
+
+.store-cc-field span {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    opacity: 0.65;
+    font-family: var(--font-geist-sans), sans-serif;
+}
+
+.store-cc-field strong {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.store-cc-brand {
+    flex: none;
+    font-family: var(--font-geist-sans), sans-serif;
+    font-weight: 800;
+}
+
+.store-cc-brand.is-visa {
+    font-size: 26px;
+    font-style: italic;
+    letter-spacing: -0.02em;
+}
+
+.store-cc-brand.is-mc {
+    display: inline-flex;
+}
+
+.store-cc-brand.is-mc span {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #eb001b;
+}
+
+.store-cc-brand.is-mc span + span {
+    margin-inline-start: -12px;
+    background: rgba(247, 158, 27, 0.92);
+}
+
+.store-cc-brand.is-generic {
+    font-family: var(--font-brand-serif), serif;
+    font-size: 15px;
+    letter-spacing: 0.2em;
+    color: #e8cf9c;
+}
+
+.store-cc-stripe {
+    display: block;
+    height: 20%;
+    background: #0a0a0a;
+}
+
+.store-cc-signature {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin: 0 7.5%;
+    height: 18%;
+    padding: 0 12px;
+    border-radius: 4px;
+    background: repeating-linear-gradient(-45deg, #f5f1e8, #f5f1e8 6px, #ebe4d5 6px, #ebe4d5 12px);
+    color: #111;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.store-cc-face.is-back .store-cc-brand {
+    align-self: flex-end;
+    margin-inline-end: 7.5%;
+}

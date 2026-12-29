@@ -1,0 +1,109 @@
+.returns-page {
+  max-width: 1080px;
+  margin-inline: auto;
+  padding: 28px clamp(16px, 4vw, 48px) 72px;
+  color: #191919;
+}
+.returns-trail, .returns-support a, .returns-links a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.returns-page svg { flex: none; }
+.returns-page:dir(rtl) :is(.returns-trail svg, a svg:last-child) { transform: scaleX(-1); }
+.returns-trail { gap: 6px; font-size: 13px; color: #646464; }
+.returns-trail a:hover { text-decoration: underline; }
+.returns-page h1 {
+  margin: 18px 0 26px;
+  font-size: clamp(28px, 3.4vw, 42px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.returns-page h2 { font-size: 19px; font-weight: 650; margin: 0; line-height: 1.35; }
+.returns-page p { color: #5e5e63; font-size: 15px; line-height: 1.6; margin: 6px 0 0; }
+.returns-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 20px; }
+.returns-policy {
+  padding: 0 26px;
+  margin: 0;
+  list-style: none;
+  border-radius: 22px;
+  border: 1px solid #e5e4e2;
+  box-shadow: 0 6px 24px #18181806;
+}
+.returns-policy li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  padding-block: 23px;
+}
+.returns-policy li + li { border-top: 1px solid #ecebe9; }
+.returns-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #f4f3f1;
+  font-size: 21px;
+}
+.returns-policy li:last-child .returns-icon { background: #e6f6ec; color: #146842; }
+.returns-support {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(24px, 3vw, 38px);
+  background: radial-gradient(ellipse at 110% 0%, #494238, transparent 65%), #1c1c1c;
+  border-radius: 22px;
+}
+.returns-support > svg { color: #e5caa5; font-size: 30px; margin-bottom: 22px; }
+.returns-support h2 { color: #fff; font-size: clamp(23px, 2.2vw, 29px); line-height: 1.2; text-wrap: balance; }
+.returns-support p { color: #e7e5e2; margin: 14px 0 24px; }
+.returns-page .returns-support a {
+  min-height: 48px;
+  padding: 10px 22px;
+  color: #191919;
+  background: white;
+  border-radius: 28px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.returns-page .returns-support a:hover { background: #f0eade; }
+.returns-page > h2 { margin: 32px 0 16px; font-size: 22px; }
+.returns-links { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.returns-links a { min-height: 64px; padding: 14px 18px; border-radius: 15px; background: #f7f6f4; font-size: 15px; font-weight: 550; }
+.returns-links a:hover { background: #eeece8; }
+.returns-links svg:first-child { font-size: 19px; }
+.returns-links svg:last-child { margin-inline-start: auto; }
+@media (max-width: 840px) {
+  .returns-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .returns-support { display: grid; grid-template-columns: 1fr auto; column-gap: 22px; align-items: center; }
+  .returns-support > svg { display: none; }
+  .returns-support p { margin: 6px 0 0; }
+  .returns-support a { grid-column: 2; grid-row: 1 / 3; }
+  .store-page:has(.returns-page) .store-back-to-top, body:has(.returns-page) .store-contact-actions {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 14px auto;
+  }
+}
+@media (max-width: 600px) {
+  .returns-page { padding: 16px 12px 36px; }
+  .returns-page h1 { margin: 12px 0 18px; text-wrap: balance; }
+  .returns-policy { padding-inline: 16px; border-radius: 17px; }
+  .returns-policy li { padding-block: 18px; gap: 8px 10px; align-items: center; }
+  .returns-policy li > div { display: contents; }
+  .returns-policy h2 { font-size: 17px; }
+  .returns-icon { width: 36px; height: 36px; font-size: 18px; }
+  .returns-policy p { grid-column: 1 / -1; font-size: 14px; margin: 0; }
+  .returns-support { display: flex; padding: 20px; border-radius: 17px; align-items: stretch; }
+  .returns-support h2 { font-size: 21px; }
+  .returns-support p { margin: 10px 0 16px; font-size: 14px; }
+  .returns-support a { justify-content: center; }
+  .returns-page > h2 { margin: 24px 0 12px; font-size: 20px; }
+  .returns-links { grid-template-columns: 1fr; gap: 8px; }
+  .returns-links a { min-height: 54px; }
+}

@@ -1,0 +1,163 @@
+.store-promo-duo {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+.store-promo-card {
+    position: relative;
+    height: 345px;
+    overflow: hidden;
+    display: block;
+}
+
+.store-promo-bg {
+    object-fit: cover;
+    z-index: 0;
+    transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.store-promo-product {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-20deg);
+    width: 160px;
+    height: auto;
+    z-index: 1;
+    filter: drop-shadow(0 18px 18px rgba(0, 0, 0, 0.18));
+    animation: store-bob 5s ease-in-out infinite;
+    transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.store-promo-card:nth-child(2) .store-promo-product {
+    animation-delay: -2.5s;
+}
+
+@media (hover: hover) {
+    .store-promo-card:hover .store-promo-bg {
+        transform: scale(1.06);
+    }
+
+    .store-promo-card:hover .store-promo-product {
+        transform: translateY(-50%) rotate(-8deg) scale(1.05);
+    }
+
+    .store-promo-card:hover .store-outline-btn {
+        color: #fff;
+    }
+
+    .store-promo-card:hover .store-outline-btn::before {
+        transform: scaleX(1);
+    }
+}
+
+.store-promo-copy {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    max-width: 300px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+}
+
+.store-promo-title {
+    font-family: var(--font-brand-script), "Brush Script MT", cursive;
+    color: var(--store-gold);
+    font-size: 40px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.store-promo-copy p {
+    margin: 0;
+    color: var(--store-ink);
+    font-size: 16px;
+}
+
+.store-promo-copy .store-outline-btn {
+    width: fit-content;
+}
+
+@media (max-width: 1100px) {
+    .store-promo-product {
+        right: 24px;
+        width: 130px;
+    }
+
+    .store-promo-copy {
+        max-width: 60%;
+        padding: 32px 24px;
+    }
+
+    .store-promo-title {
+        font-size: 34px;
+    }
+}
+
+@media (max-width: 900px) {
+    .store-promo-duo {
+        grid-template-columns: 1fr;
+        padding-top: 48px;
+        padding-bottom: 48px;
+    }
+}
+
+@media (max-width: 600px) {
+    .store-promo-duo {
+        gap: 16px;
+        padding-top: 32px;
+        padding-bottom: 32px;
+    }
+
+    .store-promo-card {
+        height: 280px;
+    }
+
+    .store-promo-product {
+        right: 12px;
+        width: 96px;
+    }
+
+    .store-promo-copy {
+        max-width: 68%;
+        padding: 24px 16px;
+        gap: 12px;
+    }
+
+    .store-promo-title {
+        font-size: 30px;
+    }
+
+    .store-promo-copy p {
+        font-size: 14px;
+    }
+
+    .store-promo-copy .store-outline-btn {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+}
+
+html[dir="rtl"] .store-promo-product {
+    right: auto;
+    left: 60px;
+}
+
+@media (max-width: 1100px) {
+    html[dir="rtl"] .store-promo-product {
+        left: 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    html[dir="rtl"] .store-promo-product {
+        left: 12px;
+    }
+}

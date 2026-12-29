@@ -1,0 +1,94 @@
+.store-help-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 48px;
+    align-items: start;
+}
+
+.store-help-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.store-help-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--store-muted);
+}
+
+.store-help-nav {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--store-border);
+}
+
+.store-help-nav a {
+    padding: 16px 20px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--store-border);
+    transition: background 0.25s ease, padding 0.25s ease;
+}
+
+.store-help-nav a:hover {
+    background: var(--store-banner);
+    padding-inline-start: 26px;
+}
+
+.store-help-nav a:last-child {
+    border-bottom: none;
+}
+
+.store-help-nav a.is-active {
+    font-weight: 700;
+    background: var(--store-banner);
+}
+
+.store-help-question-card {
+    background: var(--store-banner);
+    padding: 24px;
+    text-align: center;
+}
+
+.store-help-question-card h3 {
+    font-size: 16px;
+    margin: 0 0 8px;
+}
+
+.store-help-question-card p {
+    font-size: 13px;
+    color: var(--store-muted);
+    margin: 0 0 16px;
+}
+
+.store-help-content h1 {
+    font-family: var(--font-brand-serif), "Cormorant Garamond", serif;
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0 0 24px;
+}
+
+.store-help-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+    .store-help-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+    }
+}
+
+@media (max-width: 600px) {
+    .store-help-content h1 {
+        font-size: 24px;
+        margin-bottom: 16px;
+    }
+
+    .store-help-content .store-panel {
+        padding: 16px;
+    }
+}

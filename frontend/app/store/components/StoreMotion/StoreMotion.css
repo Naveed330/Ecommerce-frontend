@@ -1,0 +1,190 @@
+/* =========================================================
+   STOREFRONT MOTION
+   Scroll-reveal states (driven by StoreMotion.tsx), shared keyframes
+   and the back-to-top button. Reveal uses the individual `translate` /
+   `scale` properties so it never fights component `transform`s.
+========================================================= */
+
+.store-motion .store-page [data-reveal] {
+    transition:
+        opacity 0.75s cubic-bezier(0.22, 0.61, 0.36, 1) var(--reveal-delay, 0ms),
+        translate 0.75s cubic-bezier(0.22, 0.61, 0.36, 1) var(--reveal-delay, 0ms),
+        scale 0.75s cubic-bezier(0.22, 0.61, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+.store-motion .store-page [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+}
+
+.store-motion .store-page [data-reveal="up"]:not([data-revealed]) {
+    translate: 0 32px;
+}
+
+.store-motion .store-page [data-reveal="left"]:not([data-revealed]) {
+    translate: -40px 0;
+}
+
+.store-motion .store-page [data-reveal="right"]:not([data-revealed]) {
+    translate: 40px 0;
+}
+
+.store-motion .store-page [data-reveal="zoom"]:not([data-revealed]) {
+    scale: 0.94;
+}
+
+html[dir="rtl"].store-motion .store-page [data-reveal="left"]:not([data-revealed]) {
+    translate: 40px 0;
+}
+
+html[dir="rtl"].store-motion .store-page [data-reveal="right"]:not([data-revealed]) {
+    translate: -40px 0;
+}
+
+/* ---------- Shared keyframes ---------- */
+
+@keyframes store-fade-up {
+    from {
+        opacity: 0;
+        translate: 0 18px;
+    }
+    to {
+        opacity: 1;
+        translate: none;
+    }
+}
+
+@keyframes store-fade-down {
+    from {
+        opacity: 0;
+        translate: 0 -10px;
+    }
+    to {
+        opacity: 1;
+        translate: none;
+    }
+}
+
+@keyframes store-fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes store-bob {
+    0%,
+    100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 -12px;
+    }
+}
+
+@keyframes store-pop {
+    0% {
+        scale: 1;
+    }
+    40% {
+        scale: 1.35;
+    }
+    70% {
+        scale: 0.9;
+    }
+    100% {
+        scale: 1;
+    }
+}
+
+@keyframes store-spin {
+    to {
+        rotate: 360deg;
+    }
+}
+
+@keyframes store-pop-in {
+    from {
+        opacity: 0;
+        translate: 0 16px;
+        scale: 0.94;
+    }
+    to {
+        opacity: 1;
+        translate: none;
+        scale: 1;
+    }
+}
+
+/* ---------- Back to top ---------- */
+
+.store-back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 60;
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #000;
+    border-radius: 50%;
+    background: #fff;
+    color: #000;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 16px;
+    cursor: pointer;
+    transition:
+        opacity 0.3s ease,
+        translate 0.3s ease,
+        visibility 0.3s,
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.store-back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+}
+
+.store-back-to-top:hover,
+.store-back-to-top:focus-visible {
+    background: #000;
+    color: #fff;
+}
+
+html[dir="rtl"] .store-back-to-top {
+    right: auto;
+    left: 24px;
+}
+
+@media (max-width: 600px) {
+    .store-back-to-top {
+        right: 16px;
+        bottom: 16px;
+        width: 42px;
+        height: 42px;
+    }
+
+    html[dir="rtl"] .store-back-to-top {
+        left: 16px;
+    }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .store-page *,
+    .store-page *::before,
+    .store-page *::after,
+    .store-back-to-top {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

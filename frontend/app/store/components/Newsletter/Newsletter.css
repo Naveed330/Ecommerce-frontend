@@ -1,0 +1,167 @@
+.store-newsletter-inner {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 64px 32px;
+    border-radius: 28px;
+    text-align: center;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.9), transparent 60%),
+        linear-gradient(135deg, #f4ead8 0%, #efe2c9 50%, #f6efe2 100%);
+}
+
+.store-newsletter-bottle {
+    position: absolute;
+    z-index: -1;
+    width: 180px;
+    height: auto;
+    opacity: 0.85;
+    filter: drop-shadow(0 20px 30px rgba(60, 40, 10, 0.2));
+    pointer-events: none;
+}
+
+.store-newsletter-bottle.is-left {
+    left: 4%;
+    bottom: -30px;
+    rotate: -12deg;
+    animation: store-bob 6s ease-in-out infinite;
+}
+
+.store-newsletter-bottle.is-right {
+    right: 4%;
+    top: -10px;
+    width: 160px;
+    rotate: 10deg;
+    animation: store-bob 7s ease-in-out 1s infinite;
+}
+
+.store-newsletter-icon {
+    width: 54px;
+    height: 54px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--store-ink);
+    color: #e8cf9c;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+}
+
+.store-newsletter-title {
+    margin: 6px 0 0;
+    font-family: var(--font-brand-serif), "Cormorant Garamond", serif;
+    font-size: clamp(1.9rem, 3vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.store-newsletter-copy {
+    margin: 0;
+    max-width: 480px;
+    color: #5d574e;
+    font-size: 15px;
+}
+
+.store-newsletter-form {
+    display: flex;
+    gap: 8px;
+    width: min(520px, 100%);
+    margin-top: 14px;
+    padding: 6px;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 14px 34px rgba(60, 40, 10, 0.12);
+    transition: box-shadow 0.3s ease;
+}
+
+.store-newsletter-form:focus-within {
+    box-shadow:
+        0 14px 34px rgba(60, 40, 10, 0.16),
+        0 0 0 3px rgba(163, 134, 84, 0.35);
+}
+
+.store-newsletter-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 0 18px;
+    border: none;
+    background: transparent;
+    font: inherit;
+    font-size: 15px;
+    outline: none;
+}
+
+.store-newsletter-form .store-solid-btn {
+    border-radius: 999px;
+    padding: 14px 24px;
+}
+
+.store-newsletter-success {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0 0;
+    padding: 14px 22px;
+    border-radius: 999px;
+    background: #fff;
+    font-weight: 500;
+    box-shadow: 0 14px 34px rgba(60, 40, 10, 0.12);
+    animation: store-pop-in 0.55s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+}
+
+.store-newsletter-success span {
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #1f7a4d;
+    color: #fff;
+    animation: store-pop 0.5s ease 0.2s both;
+}
+
+@media (max-width: 900px) {
+    .store-newsletter-bottle {
+        width: 110px;
+        opacity: 0.35;
+    }
+
+    .store-newsletter-bottle.is-right {
+        width: 100px;
+    }
+}
+
+@media (max-width: 600px) {
+    .store-newsletter-inner {
+        padding: 44px 18px;
+        border-radius: 20px;
+    }
+
+    .store-newsletter-form {
+        flex-direction: column;
+        border-radius: 18px;
+        padding: 8px;
+    }
+
+    .store-newsletter-form input {
+        padding: 12px 14px;
+        text-align: center;
+    }
+
+    .store-newsletter-form .store-solid-btn {
+        border-radius: 12px;
+    }
+}
+
+.store-newsletter-error {
+    position: relative;
+    margin: 12px 0 0;
+    color: #b42318;
+    font-size: 14px;
+}
+

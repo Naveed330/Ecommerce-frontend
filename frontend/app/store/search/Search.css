@@ -1,0 +1,109 @@
+.search-trail, .search-heading, .search-heading a, .search-categories,
+.search-categories span, .search-categories a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.search-trail { font-size: 13px; color: #626262; }
+.search-trail a:hover { text-decoration: underline; }
+.search-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 16px 0 22px;
+}
+.search-heading h1 {
+  flex: 1 1 260px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: #171717;
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.22;
+  font-weight: 700;
+  margin: 0;
+}
+.store-search-page .search-heading a {
+  border: 1px solid #dedee2;
+  border-radius: 24px;
+  padding: 9px 15px;
+  min-height: 42px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.search-heading a:hover { background: #f6f5f3; }
+.search-categories {
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  background: #f7f6f4;
+  border-radius: 16px;
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+.search-categories span { margin-inline-end: 8px; font-weight: 600; }
+.search-categories a {
+  padding: 9px 15px;
+  border-radius: 24px;
+  border: 1px solid #e5e4df;
+  background: white;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.search-categories svg { flex: none; }
+.store-search-page .search-categories a:hover { background: #191919; color: white; }
+.store-search-page:dir(rtl) :is(.search-trail, .search-categories a) svg { transform: scaleX(-1); }
+.store-search-page .store-browser-results { min-width: 0; }
+.store-search-page .store-browser-empty {
+  background: #faf9f7;
+  border: 1px solid #edece8;
+  border-radius: 20px;
+  gap: 10px;
+  font-size: 15px;
+}
+.search-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  margin-bottom: 6px;
+  background: white;
+  box-shadow: 0 3px 12px #0001;
+  font-size: 24px;
+  color: #222;
+}
+.store-search-page .store-browser-empty p { margin: 0; color: #191919; font-weight: 650; font-size: 21px; }
+.store-search-page .store-browser-empty .store-outline-btn {
+  margin-top: 12px;
+  background: #171717;
+  color: white;
+  border-radius: 24px;
+  min-height: 46px;
+}
+@media (max-width: 900px) {
+  .store-page:has(.store-search-page) .store-back-to-top,
+  body:has(.store-search-page) .store-contact-actions {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 14px auto;
+  }
+}
+@media (max-width: 660px) {
+  .search-heading { margin: 12px 0 16px; }
+  .search-heading h1 { flex-basis: 100%; }
+  .store-search-page .search-heading a { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+  .search-categories {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding: 10px;
+    margin-bottom: 16px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .search-categories > * { flex: none; }
+  .search-categories span { margin-inline-end: 3px; }
+  .search-categories a { padding: 9px 12px; }
+  .store-search-page .store-browser-empty { padding: 36px 18px; }
+  .store-search-page .store-browser-empty p { font-size: 18px; }
+}

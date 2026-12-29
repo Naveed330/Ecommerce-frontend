@@ -1,0 +1,242 @@
+/* =========================================================
+   SHARED CAROUSEL
+   Scroll-snap track + arrows/progress/dots used by every storefront
+   slider (products, categories, testimonials). Driven by useCarousel.
+========================================================= */
+
+.store-carousel {
+    position: relative;
+    --pv: var(--per-view, 4);
+    --carousel-gap: 16px;
+}
+
+.store-carousel-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--pv) - 1) * var(--carousel-gap)) / var(--pv));
+    gap: var(--carousel-gap);
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    /* Room for card hover lift/shadow, which overflow would otherwise clip. */
+    padding: 14px 4px 22px;
+    margin: -14px -4px -22px;
+    cursor: grab;
+}
+
+.store-carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+.store-carousel-track > * {
+    scroll-snap-align: start;
+    min-width: 0;
+}
+
+.store-carousel-track[data-dragging] {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+    user-select: none;
+}
+
+.store-carousel-track[data-dragging] * {
+    pointer-events: none;
+}
+
+.store-carousel-track img {
+    -webkit-user-drag: none;
+}
+
+@media (hover: none) {
+    .store-carousel-track {
+        cursor: auto;
+    }
+}
+
+@media (max-width: 1100px) {
+    .store-carousel {
+        --pv: min(var(--per-view, 4), 4);
+    }
+}
+
+@media (max-width: 900px) {
+    .store-carousel {
+        --pv: min(var(--per-view, 4), 3);
+        --carousel-gap: 14px;
+    }
+}
+
+@media (max-width: 640px) {
+    .store-carousel {
+        --pv: min(var(--per-view, 4), var(--per-view-mobile, 2.15));
+        --carousel-gap: 10px;
+    }
+}
+
+/* ---------- Arrows ---------- */
+
+.store-carousel-arrows {
+    display: flex;
+    gap: 10px;
+}
+
+.store-carousel-arrow {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+    background: #fff;
+    color: var(--store-ink, #000);
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        opacity 0.25s ease,
+        scale 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.store-carousel-arrow:hover:not(:disabled) {
+    background: var(--store-ink, #000);
+    border-color: var(--store-ink, #000);
+    color: #fff;
+    scale: 1.06;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
+}
+
+.store-carousel-arrow:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+html[dir="rtl"] .store-carousel-arrow svg {
+    transform: scaleX(-1);
+}
+
+.store-carousel-arrows.is-dark .store-carousel-arrow {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #fff;
+}
+
+.store-carousel-arrows.is-dark .store-carousel-arrow:hover:not(:disabled) {
+    background: #fff;
+    border-color: #fff;
+    color: #000;
+}
+
+/* Overlay arrows float over the track edges and appear on hover (desktop). */
+.store-carousel-arrows.is-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    margin-inline: -22px;
+    /* Centre on the product image rather than the whole card. */
+    padding-bottom: 120px;
+}
+
+.store-carousel-arrows.is-overlay .store-carousel-arrow {
+    pointer-events: auto;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    opacity: 0;
+    translate: 0 6px;
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        opacity 0.3s ease,
+        translate 0.3s ease,
+        scale 0.25s ease;
+}
+
+.store-carousel:hover .store-carousel-arrows.is-overlay .store-carousel-arrow:not(:disabled),
+.store-carousel-arrows.is-overlay .store-carousel-arrow:focus-visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.store-carousel-arrows.is-overlay .store-carousel-arrow:disabled {
+    visibility: hidden;
+}
+
+@media (hover: none), (max-width: 900px) {
+    .store-carousel-arrows.is-overlay {
+        display: none;
+    }
+}
+
+/* ---------- Progress bar ---------- */
+
+.store-carousel-progress {
+    position: relative;
+    height: 3px;
+    margin: 28px auto 0;
+    max-width: 320px;
+    border-radius: 3px;
+    background: rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.store-carousel-progress span {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--store-gold, #a38654), var(--store-ink, #000));
+    transition:
+        inset-inline-start 0.2s ease-out,
+        width 0.3s ease;
+}
+
+.store-carousel-progress.is-dark {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.store-carousel-progress.is-dark span {
+    background: linear-gradient(90deg, #d8bd86, #fff);
+}
+
+/* ---------- Dots ---------- */
+
+.store-carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 28px;
+}
+
+.store-carousel-dots button {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.18);
+    transition:
+        width 0.35s cubic-bezier(0.22, 0.61, 0.36, 1),
+        background 0.3s ease;
+}
+
+.store-carousel-dots button.is-active {
+    width: 28px;
+    background: var(--store-gold, #a38654);
+}
+
+.store-carousel-dots.is-dark button {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.store-carousel-dots.is-dark button.is-active {
+    background: #d8bd86;
+}

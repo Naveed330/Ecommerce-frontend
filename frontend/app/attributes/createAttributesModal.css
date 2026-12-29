@@ -1,0 +1,51 @@
+
+.attribute-options-wrapper {
+    padding: 16px;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    background: #fafafa;
+}
+
+.attribute-option-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+}
+
+.attribute-option-check {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #198754;
+    color: #ffffff;
+    font-size: 11px;
+    flex-shrink: 0;
+}
+
+.attribute-option-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: #212529;
+}
+
+.attribute-option-remove {
+    border: none;
+    background: transparent;
+    color: #dc3545;
+    padding: 4px 6px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.attribute-option-remove:hover {
+    color: #bb2d3b;
+    transform: scale(1.1);
+}
+
